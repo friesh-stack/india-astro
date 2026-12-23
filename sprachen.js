@@ -46,6 +46,6 @@ const RASHI_X=[,,,["Bélier","Taureau","Gémeaux","Cancer","Lion","Vierge","Bala
 FEHLT=new Set,SPR=["hi","en","de","fr","es","it"],LOK=["hi-IN","en-IN","de-DE","fr-FR","es-ES","it-IT"],
 /* Text in der Sprache l: a = [Hindi, Englisch, Deutsch, …]; sonst Wörterbuch, sonst Englisch */
 WAHL=(a,l)=>l<3||a[l]!=null?a[l]:(WORT[a[1]]||(FEHLT.add(a[1]),0))?.[l-3]||a[1];
-function startSprache(){try{const g=localStorage.getItem("jy_sprache");if(g!==null&&"012345".includes(g))return+g}catch(e){}const i=SPR.indexOf((navigator.language||"en").slice(0,2));return i<0?1:i}
+function startSprache(){if(document.documentElement.dataset.l)return+document.documentElement.dataset.l;try{const g=localStorage.getItem("jy_sprache");if(g!==null&&"012345".includes(g))return+g}catch(e){}const i=SPR.indexOf((navigator.language||"en").slice(0,2));return i<0?1:i}
 if(typeof NAK!=="undefined"){const x=a=>{for(let l=3;l<6;l++)a[l]=WAHL(a,l)};[...MONDTEXT,...LAGNATEXT,...HAUS].forEach(x);NAK.forEach(n=>{x(n[2]);x(n[3])});for(const k in GRAHA){const g=GRAHA[k];for(const s of[g.n,g.k])s.push(s[1],s[1],s[1]);[g.t,g.f,g.w].forEach(x)}
  FESTE.forEach(f=>{f[1].push(f[1][1],f[1][1],f[1][1]);x(f[2])});FALL.forEach(f=>{for(let l=3;l<6;l++)f[l+1]=WAHL([0,f[2]],l)})}
